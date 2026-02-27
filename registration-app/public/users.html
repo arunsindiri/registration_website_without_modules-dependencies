@@ -1,0 +1,19 @@
+<h2>Registered Users</h2>
+
+<ul id="userList"></ul>
+
+<a href="index.html">
+  <button>Go Back</button>
+</a>
+
+<script>
+  const userList = document.getElementById("userList");
+
+  const users = JSON.parse(localStorage.getItem("users")) || [];
+
+  users.forEach(user => {
+    const li = document.createElement("li");
+    li.textContent = user.name + " - " + user.email;
+    userList.appendChild(li);
+  });
+</script>
